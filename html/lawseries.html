@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Weird Law Series | Godsfavour Prince</title>
+
+    <meta name="description"
+        content="Explore strange legal cases, unusual court decisions, and bizarre laws from Nigeria and around the world.">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        orange: {
+                            brand: "#F97316",
+                            dark: "#C2410C",
+                            pale: "#FFF7ED"
+                        }
+                    },
+                    fontFamily: {
+                        sans: ["DM Sans", "sans-serif"],
+                        serif: ["Playfair Display", "serif"]
+                    }
+                }
+            }
+        };
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="lawseries.css">
+</head>
+
+<body class="bg-white text-gray-900 font-sans">
+
+    <!-- HEADER -->
+    <header class="border-b border-orange-100">
+        <div class="max-w-7xl mx-auto px-5 py-5 flex justify-between items-center">
+
+            <a href="lawwork.html"
+                class="text-sm font-semibold text-gray-600 hover:text-orange-600 transition">
+                ← Back to Law Work
+            </a>
+
+            <span class="text-sm font-bold text-orange-600 tracking-wide">
+                THE LEGAL ARCHIVE
+            </span>
+
+        </div>
+    </header>
+
+
+    <!-- MAGAZINE INTRO -->
+    <section class="bg-orange-50">
+        <div class="max-w-7xl mx-auto px-5 py-16 md:py-24">
+
+            <p class="uppercase tracking-[0.3em] text-orange-600 text-xs font-bold mb-5">
+                Law, beyond the ordinary
+            </p>
+
+            <h1 class="font-serif text-5xl md:text-7xl font-bold leading-tight max-w-4xl">
+                Weird Law<span class="text-orange-500">.</span>
+                <br>
+                Strange Cases. Real Courts.
+            </h1>
+
+            <p class="mt-6 max-w-2xl text-gray-600 leading-8">
+                The law has a strange side. From unbelievable courtroom
+                battles to bizarre legal arguments, explore the cases
+                that make you question everything you thought you knew
+                about justice.
+            </p>
+
+            <div class="flex flex-wrap gap-4 mt-8">
+
+                <a href="#cases"
+                    class="bg-orange-500 text-white px-7 py-3 rounded-full font-semibold hover:bg-orange-600 transition">
+                    Explore the Cases ↓
+                </a>
+
+                <button id="downloadAllBtn"
+                    class="border border-orange-300 text-orange-700 px-7 py-3 rounded-full font-semibold hover:bg-orange-100 transition">
+                    Download the Collection ↓
+                </button>
+
+            </div>
+
+            <div class="mt-12 pt-6 border-t border-orange-200 flex flex-wrap gap-8">
+
+                <div>
+                    <p class="text-3xl font-serif font-bold" id="caseCount">0</p>
+                    <p class="text-xs uppercase tracking-wider text-gray-500 mt-1">
+                        Published Cases
+                    </p>
+                </div>
+
+                <div>
+                    <p class="text-3xl font-serif font-bold">01</p>
+                    <p class="text-xs uppercase tracking-wider text-gray-500 mt-1">
+                        Unusual Legal Stories
+                    </p>
+                </div>
+
+                <div>
+                    <p class="text-3xl font-serif font-bold">∞</p>
+                    <p class="text-xs uppercase tracking-wider text-gray-500 mt-1">
+                        Questions to Ask
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- CASE LIBRARY -->
+    <main id="cases" class="max-w-7xl mx-auto px-5 py-16">
+
+        <div class="flex flex-col md:flex-row md:justify-between md:items-end gap-5 mb-10">
+
+            <div>
+                <p class="text-orange-600 uppercase text-xs font-bold tracking-[0.25em] mb-3">
+                    The collection
+                </p>
+
+                <h2 class="font-serif text-3xl md:text-5xl font-bold">
+                    Browse the Unusual
+                </h2>
+
+                <p class="text-gray-500 mt-3">
+                    Every case has a story. Some are stranger than fiction.
+                </p>
+            </div>
+
+            <p class="text-sm text-gray-500" id="resultsCount">
+                Loading cases...
+            </p>
+
+        </div>
+
+
+        <!-- SEARCH -->
+        <div class="bg-white border border-gray-200 rounded-2xl p-4 md:p-5 shadow-sm">
+
+            <label for="searchInput" class="block text-sm font-semibold mb-3">
+                Search the archive
+            </label>
+
+            <div class="relative">
+
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Search cases, countries, topics or keywords..."
+                    class="w-full border border-gray-200 rounded-xl px-4 py-4 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-100 transition">
+
+                <span class="absolute right-4 top-4 text-orange-500">
+                    ⌕
+                </span>
+
+            </div>
+
+
+            <!-- FILTERS -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-4">
+
+                <select id="countryFilter"
+                    class="border border-gray-200 rounded-xl px-4 py-3 bg-white outline-none focus:border-orange-500">
+
+                    <option value="all">All Cases</option>
+                    <option value="nigeria">Weird Law Cases in Nigeria</option>
+                    <option value="international">Cases Involving Other Countries</option>
+
+                </select>
+
+                <select id="categoryFilter"
+                    class="border border-gray-200 rounded-xl px-4 py-3 bg-white outline-none focus:border-orange-500">
+
+                    <option value="all">All Topics</option>
+                    <option value="property">Property & Ownership</option>
+                    <option value="criminal">Criminal Law</option>
+                    <option value="medical">Medical & Science</option>
+                    <option value="contracts">Contracts & Disputes</option>
+                    <option value="other">Other Strange Cases</option>
+
+                </select>
+
+                <button id="clearFilters"
+                    class="border border-orange-200 text-orange-700 rounded-xl px-4 py-3 font-semibold hover:bg-orange-50 transition">
+                    Clear Filters
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- CASE CARDS -->
+        <section class="mt-10">
+
+            <div id="caseGrid"
+                class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                <!-- JavaScript renders cases here -->
+
+            </div>
+
+            <div id="emptyState" class="hidden text-center py-20">
+
+                <p class="text-4xl mb-4">📚</p>
+
+                <h3 class="font-serif text-2xl font-bold">
+                    No cases found
+                </h3>
+
+                <p class="text-gray-500 mt-3">
+                    Try another keyword or change your filters.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ARTICLE READER -->
+    <section id="articleSection" class="hidden bg-orange-50 border-y border-orange-100">
+
+        <article class="max-w-4xl mx-auto px-5 py-12 md:py-20">
+
+            <button id="backToCases"
+                class="text-orange-700 font-semibold text-sm hover:underline mb-10">
+                ← Back to all cases
+            </button>
+
+            <div id="articleContent"></div>
+
+            <div class="mt-12 pt-6 border-t border-orange-200">
+
+                <button id="articleDownloadBtn"
+                    class="bg-orange-500 text-white px-6 py-3 rounded-full font-semibold hover:bg-orange-600 transition">
+                    Download This Case
+                </button>
+
+            </div>
+
+        </article>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="bg-gray-950 text-white">
+
+        <div class="max-w-7xl mx-auto px-5 py-10">
+
+            <div class="flex flex-col md:flex-row justify-between gap-6">
+
+                <div>
+                    <h2 class="font-serif text-2xl font-bold">
+                        Weird Law<span class="text-orange-500">.</span>
+                    </h2>
+
+                    <p class="text-gray-400 text-sm mt-3 max-w-md leading-6">
+                        Exploring the unusual side of law, one strange
+                        case at a time.
+                    </p>
+                </div>
+
+                <div class="text-sm text-gray-400">
+                    <p>Curated and written by contributors.</p>
+                    <p class="mt-2">© <span id="currentYear"></span> Weird Law Series.</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- LIBRARIES -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.um"></script> 
+
+    <!-- LOAD DATA BEFORE MAIN JAVASCRIPT -->
+    <script src="/lawseries-data.js"></script>
+    <script src="/lawseriespdf.js"></script>
+    <script src="/lawseries.js"></script>
+
+</body>
+</html>

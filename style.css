@@ -1,0 +1,562 @@
+.cv-btn{
+background: orange;
+color: black;
+padding: 10px 18px;
+border-radius: 999px;
+font-weight: 600;
+transition: 0.3s;
+}
+
+.cv-btn:hover{
+transform: scale(1.05);
+color: blue;
+}
+
+#typing {
+  border-right: 2px solid black;
+  padding-right: 5px;
+  animation: blink 0.7s infinite, rainbow 5s linear infinite;
+}
+
+/* blinking cursor */
+@keyframes blink {
+  0%, 50%, 100% { border-color: black; }
+  25%, 75% { border-color: transparent; }
+}
+
+/* rainbow animation */
+@keyframes rainbow {
+  0%   { color: red; }
+  15%  { color: orange; }
+  30%  { color: yellow; }
+  45%  { color: green; }
+  60%  { color: blue; }
+  75%  { color: indigo; }
+  90%  { color: violet; }
+  100% { color: red; }
+}
+
+  .filter-btn {
+    @apply px-4 py-2 bg-white border rounded-full shadow-sm hover:bg-black hover:text-white transition;
+  }
+  
+  /* contact section *//*work*/
+
+.stars {
+  background-image:
+    radial-gradient(white 1px, transparent 1px);
+  background-size: 40px 40px;
+  opacity: 0.15;
+  animation: moveStars 120s linear infinite;
+}
+
+@keyframes moveStars {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-1000px);
+  }
+}
+
+
+/* ===================================================================
+   WRITING PAGE STYLES
+   Everything in this file is scoped under .wp-page and every class is
+   prefixed "wp-" so it's safe to paste straight into a general/shared
+   CSS file without clashing with anything else already in it.
+=================================================================== */
+
+.wp-page {
+  /* Design tokens, scoped to this section only (not global :root) */
+  --wp-paper: #ffffff;
+  --wp-ink: #1a170f;
+  --wp-ink-soft: #514c40;
+  --wp-yellow: #f2b705;
+  --wp-yellow-deep: #c78e00;
+  --wp-yellow-pale: #fff3c9;
+
+  background: var(--wp-paper);
+  color: var(--wp-ink);
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+.wp-page *,
+.wp-page *::before,
+.wp-page *::after {
+  box-sizing: border-box;
+}
+
+.wp-text-ink { color: var(--wp-ink); }
+.wp-text-ink-soft { color: var(--wp-ink-soft); }
+.wp-ink-strong { color: var(--wp-ink); font-weight: 600; }
+
+/* ===================================================================
+   Headings — serif display face + a hand-drawn wavy rule underneath
+   the whole heading (not just one word), used consistently everywhere.
+=================================================================== */
+.wp-page h2 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(1.6rem, 2.6vw, 2.25rem);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.wp-heading-wavy {
+  display: inline-block;
+  position: relative;
+  padding-bottom: 14px;
+}
+.wp-heading-wavy::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 10px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 10' preserveAspectRatio='none'%3E%3Cpath d='M0 6 Q 10 0 20 6 T 40 6 T 60 6 T 80 6 T 100 6 T 120 6' fill='none' stroke='%23f2b705' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-size: 40px 10px;
+}
+
+/* ===================================================================
+   About photo — a soft asymmetric "blob" frame, one bespoke shape used once
+=================================================================== */
+.wp-blob-frame {
+  width: 190px;
+  height: 210px;
+  padding: 6px;
+  background: var(--wp-yellow);
+  border-radius: 42% 58% 63% 37% / 47% 40% 60% 53%;
+}
+.wp-blob-frame-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 42% 58% 63% 37% / 47% 40% 60% 53%;
+  display: block;
+}
+
+/* ===================================================================
+   Work rows (published works / short stories)
+=================================================================== */
+.wp-work-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 22px 4px;
+  border-left: 3px solid transparent;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.wp-work-row:hover {
+  border-left-color: var(--wp-yellow);
+  background: var(--wp-yellow-pale);
+}
+.wp-work-title {
+  font-family: 'Fraunces', serif;
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--wp-ink);
+}
+.wp-work-meta {
+  font-size: 0.9rem;
+  color: var(--wp-ink-soft);
+  margin-top: 2px;
+}
+.wp-read-btn {
+  flex-shrink: 0;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--wp-ink);
+  background: transparent;
+  border: 1.5px solid var(--wp-ink);
+  border-radius: 999px;
+  padding: 8px 20px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.wp-read-btn:hover {
+  background: var(--wp-yellow);
+  border-color: var(--wp-yellow);
+}
+
+/* ===================================================================
+   Closing line
+=================================================================== */
+.wp-closing-line {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 1.25rem;
+  color: var(--wp-ink-soft);
+  max-width: 44ch;
+  margin: 0 auto;
+}
+
+/* ===================================================================
+   Page nav (previous page / back to work) — no next button, by design
+=================================================================== */
+.wp-page-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid rgba(0,0,0,0.1);
+  padding-top: 28px;
+}
+.wp-nav-btn {
+  display: inline-block;
+  text-decoration: none;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 12px 24px;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.2s ease;
+}
+.wp-nav-btn:hover { transform: translateY(-1px); }
+.wp-nav-btn-ghost {
+  background: transparent;
+  border: 1.5px solid var(--wp-ink);
+  color: var(--wp-ink);
+}
+.wp-nav-btn-ghost:hover { background: var(--wp-yellow-pale); }
+.wp-nav-btn-solid {
+  background: var(--wp-yellow);
+  border: 1.5px solid var(--wp-yellow);
+  color: var(--wp-ink);
+}
+.wp-nav-btn-solid:hover { background: var(--wp-yellow-deep); border-color: var(--wp-yellow-deep); }
+
+/* ===================================================================
+   PDF modal — view only. Pages are rendered as canvas images by
+   script.js, so there's no native PDF toolbar and nothing to save.
+=================================================================== */
+.wp-pdf-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(26, 23, 15, 0.55);
+  z-index: 50;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.wp-pdf-modal.wp-is-open {
+  display: flex;
+}
+.wp-pdf-modal-inner {
+  background: var(--wp-paper);
+  width: min(720px, 100%);
+  max-height: 88vh;
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+}
+.wp-pdf-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(0,0,0,0.1);
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+}
+.wp-pdf-modal-header h3 {
+  font-family: 'Fraunces', serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin: 0;
+}
+.wp-close-btn {
+  background: none;
+  border: none;
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--wp-ink-soft);
+}
+.wp-close-btn:hover { color: var(--wp-ink); }
+.wp-pdf-canvas-wrap {
+  overflow-y: auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  /* Discourages right-click-save on the rendered page images */
+  user-select: none;
+}
+.wp-pdf-canvas-wrap canvas {
+  max-width: 100%;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+  border-radius: 4px;
+}
+.wp-pdf-loading {
+  color: var(--wp-ink-soft);
+  font-size: 0.95rem;
+  padding: 40px 0;
+}
+.wp-pdf-note {
+  margin-top: 12px;
+  font-size: 0.8rem;
+  color: var(--wp-ink-soft);
+  text-align: center;
+}
+
+/* Small screens */
+@media (max-width: 640px) {
+  .wp-blob-frame { width: 150px; height: 170px; }
+  .wp-page-nav { flex-direction: column; gap: 12px; align-items: stretch; }
+  .wp-nav-btn { text-align: center; }
+}
+
+
+
+
+/* =====================================================
+   CERTIFICATE CARDS
+====================================================== */
+
+.certificate-card {
+  position: relative;
+  overflow: hidden;
+  min-height: 390px;
+
+  display: flex;
+  flex-direction: column;
+
+  border: 1px solid #fef08a;
+  border-radius: 1rem;
+
+  background: #ffffff;
+
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+
+  transition:
+    transform 0.5s ease,
+    box-shadow 0.5s ease;
+}
+
+
+.certificate-card:hover {
+  transform: translateY(-8px);
+
+  box-shadow:
+    0 20px 35px rgba(0, 0, 0, 0.10);
+}
+
+
+/* BIG NUMBER */
+
+.certificate-number {
+  position: absolute;
+
+  top: -15px;
+  right: 15px;
+
+  font-family: "Playfair Display", Georgia, serif;
+
+  font-size: 7rem;
+  font-weight: 700;
+  line-height: 1;
+
+  color: rgba(250, 204, 21, 0.18);
+
+  pointer-events: none;
+}
+
+
+/* CARD CONTENT */
+
+.certificate-content {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+
+  padding: 1.5rem;
+}
+
+
+/* LABEL */
+
+.certificate-label {
+  margin-bottom: 0.75rem;
+
+  font-size: 0.625rem;
+  font-weight: 700;
+
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+
+  color: #ca8a04;
+}
+
+
+/* TITLE */
+
+.certificate-title {
+  font-family: "Playfair Display", Georgia, serif;
+
+  font-size: 1.5rem;
+  line-height: 1.25;
+
+  color: #202020;
+}
+
+
+/* DESCRIPTION */
+
+.certificate-description {
+  font-size: 0.875rem;
+  line-height: 1.5;
+
+  color: #4b5563;
+}
+
+
+/* DETAILS */
+
+.certificate-details {
+  margin-top: auto;
+  padding-top: 1.5rem;
+}
+
+
+/* VIEW CERTIFICATE BUTTON */
+
+.certificate-details summary {
+  list-style: none;
+
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  width: 100%;
+
+  padding: 0.625rem 1.25rem;
+
+  border-radius: 9999px;
+
+  background: #202020;
+  color: #ffffff;
+
+  font-size: 0.75rem;
+  font-weight: 600;
+
+  box-shadow:
+    0 4px 8px rgba(0, 0, 0, 0.15);
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+
+/* REMOVE DEFAULT ARROW */
+
+.certificate-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.certificate-details summary::marker {
+  display: none;
+}
+
+
+/* HOVER */
+
+.certificate-details summary:hover {
+  background: #facc15;
+  color: #000000;
+
+  transform: translateY(-2px);
+}
+
+
+/* WHEN OPEN */
+
+.certificate-details[open] summary {
+  background: #facc15;
+  color: #000000;
+}
+
+
+/* CERTIFICATE IMAGE AREA */
+
+.certificate-preview {
+  width: 100%;
+
+  margin-top: 1rem;
+
+  overflow: hidden;
+
+  border: 1px solid #e5e7eb;
+  border-radius: 0.75rem;
+
+  background: #f8f8f8;
+}
+
+
+/* CERTIFICATE IMAGE */
+
+.certificate-preview img {
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  object-fit: contain;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 767px) {
+
+  .certificate-card {
+    min-height: 360px;
+  }
+
+  .certificate-content {
+    padding: 1.5rem;
+  }
+
+  .certificate-number {
+    font-size: 6rem;
+  }
+
+  .certificate-title {
+    font-size: 1.4rem;
+  }
+
+}
+
+/*cybersecurity*/ 
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "DM Sans", sans-serif;
+}
+
+h1,
+h2,
+h3 {
+    font-weight: 400;
+}
+
+::selection {
+    background: #8f1111;
+    color: white;
+}

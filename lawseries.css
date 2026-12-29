@@ -1,0 +1,62 @@
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 24px;
+}
+
+body {
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.case-card {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.case-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.06);
+}
+
+.case-card:focus-within {
+    outline: 2px solid #f97316;
+    outline-offset: 3px;
+}
+
+.article-body {
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+    line-height: 1.95;
+    color: #374151;
+}
+
+.article-body p {
+    margin-bottom: 1.25rem;
+}
+
+.article-body h3 {
+    font-family: "Playfair Display", serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #111827;
+    margin: 2rem 0 0.75rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .case-card {
+        transition: none;
+    }
+}
